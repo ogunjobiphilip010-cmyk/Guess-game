@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    #flex{
+     display: flex;
+     gap: 20px;
+    }
+
+    #btn{
+        background-color: green;
+        border-radius: 5px;
+        color: aliceblue;
+    }
+
+    #margin{
+        margin-bottom: 50px;
+    }
+</style>
+<body>
+    <h1>Guess the number</h1>
+    <h3 id="margin">We have selected a random number between 1-10. See if you can guess it right.
+        You've just 5 chances to guess the correct number. </h3>
+    <div id="flex">
+    <p>Enter a guess number:</p>
+    <input type="text" id="userInput">
+    <button id="btn" onclick="submitGuess()">submit guess</button>
+    </div>
+</body>
+
+<script>
+let remainGuesses = 5;
+let gameOver = false;
+let randomNumber = Math.floor(Math.random() * 10) + 1;
+console.log(randomNumber);
+
+function submitGuess(){
+    let inputElement = document.getElementById('userInput')
+   let subBtn = document.getElementById('btn')
+    
+   let userInput = inputElement.value.trim();
+   
+   if(userInput == ''){
+    alert('Enter a number');
+    return;
+   }
+
+   let userNumber = Number(userInput);
+   console.log(userNumber);
+
+   if(isNaN(userNumber)){
+    alert('invalid input! please enter a valid number');
+    return;
+   }
+
+   if(randomNumber > 0){
+    remainGuesses --;
+    
+    
+       if(userNumber == randomNumber){
+        alert('Congratulations! you guess the number correctly.')
+        gameOver = true;
+        inputElement.disabled = true;
+        subBtn.disabled = true;
+        return;
+       }
+       else if(userNumber < randomNumber){
+        alert(`Oops! try a greater number. You have ${remainGuesses} chances left`)
+       }
+       else{
+        alert(`Oops! try a lesser number. You have ${remainGuesses} chances left!`)
+       }
+   }
+   
+   if(remainGuesses === 0){
+   alert(`You have used all your chances`);
+   gameOver = true;
+   inputElement.disabled = true;
+   subBtn.disabled = true;
+
+   }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+</script>
+</html>
